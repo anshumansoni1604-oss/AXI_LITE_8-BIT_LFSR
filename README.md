@@ -118,5 +118,30 @@ To verify the output realistically, you can process the dumped hex through the i
 ## Sequence Distribution (Histogram):
 <img width="1886" height="685" alt="image" src="https://github.com/user-attachments/assets/7d35996c-3507-447f-a7d1-67066363e88e" />
 
+## 🚀 How to Run
 
+### 1️⃣ Run the Verilog Simulation
+Simulate `lfsr_tb.v` in your preferred tool (Vivado, ModelSim, Iverilog).
+The testbench will report:
+```text
+Done! Wrote 255 values to lfsr_output.hex
+```
+
+*(You can verify completion in your console — see `img/vivado_console.png` for reference).*
+
+### 2️⃣ Analyze with the Python Script
+Ensure you have Python installed, then install the `rich` UI library. You can optionally do this in a virtual environment:
+
+```bash
+cd tb
+python -m venv .venv
+# On Windows
+.venv\Scripts\activate
+# On Linux/Mac
+# source .venv/bin/activate
+
+pip install rich
+python display_lfsr.py lfsr_output.hex
+```
+Enjoy the rich aesthetic tables verifying your hardware's pseudo-randomness!
 
